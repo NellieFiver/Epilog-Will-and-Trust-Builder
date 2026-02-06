@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Epilog Will & Trust Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #2563eb;    /* Epilog-ish blue */
+      --primary-soft: #e0edff;
+      --primary-deep: #1d4ed8;
+      --accent: #0f766e;
+      --bg: #f3f4f6;
+      --text: #111827;
+      --border: #d1d5db;
+      --danger: #b91c1c;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e0ebff, #f9fafb 40%, #f3f4f6);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 18px rgba(37,99,235,0.45);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    .tagline {
+      max-width: 420px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-weight: 500;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 950px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px 18px 18px;
+      box-shadow: 0 18px 35px rgba(15,23,42,0.06);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .disclaimer {
+      font-size: 0.78rem;
+      color: #6b7280;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .disclaimer strong {
+      color: var(--danger);
+    }
+
+    .steps {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .step {
+      flex: 1 1 0;
+      min-width: 120px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f9fafb;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    .step-number {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .step.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+    }
+
+    .step.active .step-number {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .step.done {
+      border-color: #22c55e;
+      background: #ecfdf5;
+      color: #15803d;
+    }
+
+    .step.done .step-number {
+      background: #22c55e;
+      color: white;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      margin: 12px 0 4px;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      flex: 1 1 140px;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 8px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 3px;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      background: #f9fafb;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(37,99,235,0.35);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #f9fafb;
+    }
+
+    .toggle-chip input {
+      margin: 0;
+    }
+
+    .toggle-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+    }
+
+    .wizard-step {
+      display: none;
+    }
+
+    .wizard-step.active {
+      display: block;
+    }
+
+    .subsection {
+      border-top: 1px dashed #e5e7eb;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+
+    .subsection-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button,
+    .btn-link {
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    button.ghost {
+      background: transparent;
+      border: 1px solid #e5e7eb;
+      color: #374151;
+    }
+
+    .btn-link {
+      background: #ecfeff;
+      color: var(--accent);
+      border: 1px solid #a7f3d0;
+      text-decoration: none;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .output-header h2 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .output-meta {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .chips-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
+    .chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .output-document {
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 12px 14px 16px;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      max-height: 70vh;
+      overflow: auto;
+    }
+
+    .output-placeholder {
+      font-size: 0.85rem;
+      color: #6b7280;
+      text-align: center;
+      padding: 32px 8px;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .shell { max-width: 100%; padding: 0; }
+      header, .card:first-of-type { display: none; }
+      .layout { display: block; }
+      .card { border: none; box-shadow: none; }
+      .output-document {
+        border: none;
+        max-height: none;
+        overflow: visible;
+        background: #ffffff;
+      }
+      .output-meta, .chips-inline { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo-circle">E</div>
+        <div>
+          <h1>Epilog Will &amp; Trust Builder</h1>
+          <p>Create a structured Will and/or Revocable Living Trust draft, ready for review, printing, and signing.</p>
+        </div>
+      </div>
+      <div class="tagline">
+        <div class="pill">
+          ⚠ Not Legal Advice — Draft Only
+        </div>
+        <p style="margin-top:6px;font-size:0.78rem;color:#6b7280;">
+          Estate laws vary by jurisdiction. Always have any document reviewed by a qualified attorney or notary.
+        </p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- LEFT: WIZARD / FORM -->
+      <section class="card">
+        <div class="steps">
+          <div class="step active" data-step-label="1">
+            <span class="step-number">1</span>
+            Basics
+          </div>
+          <div class="step" data-step-label="2">
+            <span class="step-number">2</span>
+            Heirs &amp; Gifts
+          </div>
+          <div class="step" data-step-label="3">
+            <span class="step-number">3</span>
+            Executors &amp; Guardians
+          </div>
+          <div class="step" data-step-label="4">
+            <span class="step-number">4</span>
+            Review &amp; Generate
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Important:</strong> This tool creates a general template only. It may not satisfy the specific legal requirements of your state, province, or country. Consult a licensed attorney or notary before signing or relying on these documents.
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="wizard-step active" data-step="1">
+          <p class="card-subtitle">
+            Choose which documents you want to create and enter your basic information.
+          </p>
+
+          <div class="section-label">Document Type</div>
+          <div class="toggle-row">
+            <label class="toggle-chip active">
+              <input type="checkbox" id="includeWill" checked>
+              Last Will &amp; Testament
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="includeTrust">
+              Revocable Living Trust
+            </label>
+          </div>
+
+          <div class="section-label">Your Details</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fullName">Full Legal Name</label>
+              <input type="text" id="fullName" placeholder="e.g., Michael James Harrison">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="address">City / State / Country</label>
+              <input type="text" id="address" placeholder="e.g., Minneapolis, Minnesota, USA">
+            </div>
+            <div class="field">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="maritalStatus">Marital Status</label>
+              <select id="maritalStatus">
+                <option value="">Select…</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Widowed</option>
+                <option>Divorced</option>
+                <option>Domestic Partnership</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="spouseName">Spouse / Partner Name (if any)</label>
+              <input type="text" id="spouseName" placeholder="Leave blank if not applicable">
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">Signing Location & Governing Law</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="stateLaw">State / Country whose law applies</label>
+                <input type="text" id="stateLaw" placeholder="e.g., State of Minnesota">
+              </div>
+              <div class="field">
+                <label for="signCity">City of signing</label>
+                <input type="text" id="signCity" placeholder="e.g., Minneapolis">
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="primary" type="button" id="next1">Next: Heirs &amp; Gifts →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="wizard-step" data-step="2">
+          <p class="card-subtitle">
+            Summarize your heirs and any specific gifts you want to leave.
+          </p>
+
+          <div class="section-label">Children &amp; Heirs</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="heirsSummary">List your children and primary heirs</label>
+              <textarea id="heirsSummary" placeholder="e.g., Sarah Thompson (daughter, born 1989); David Miller (son, born 1992)…"></textarea>
+            </div>
+          </div>
+
+          <div class="section-label">Specific Gifts (Optional)</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="specificGifts">Items or amounts and who should receive them</label>
+              <textarea id="specificGifts" placeholder="e.g., My wedding ring to Sarah Thompson; $10,000 to my church; etc."></textarea>
+            </div>
+          </div>
+
+          <div class="section-label">Residue &amp; Distribution</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="residuaryClause">How should the remainder of your estate be distributed?</label>
+              <textarea id="residuaryClause" placeholder="e.g., Divide equally among my children; 50% to my spouse and 50% to my children in equal shares; etc."></textarea>
+            </div>
+          </div>
+
+          <div class="section-label">Special Instructions (Optional)</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="specialInstructions">Additional wishes or notes</label>
+              <textarea id="specialInstructions" placeholder="Funeral preferences, charitable bequests, pet care, digital assets instructions, etc."></textarea>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="ghost" type="button" id="back2">← Back</button>
+            <button class="primary" type="button" id="next2">Next: Executors &amp; Guardians →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="wizard-step" data-step="3">
+          <p class="card-subtitle">
+            Identify who should manage your estate, trust, and any minor children.
+          </p>
+
+          <div class="section-label">Executors (Will)</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="executorName">Primary Executor</label>
+              <input type="text" id="executorName" placeholder="Person who will administer your estate">
+            </div>
+            <div class="field">
+              <label for="executorAlt">Alternate Executor</label>
+              <input type="text" id="executorAlt" placeholder="Backup executor">
+            </div>
+          </div>
+
+          <div class="section-label">Trustees (Trust)</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="trusteeName">Primary Trustee</label>
+              <input type="text" id="trusteeName" placeholder="Person to manage the trust (can be you or someone else)">
+            </div>
+            <div class="field">
+              <label for="trusteeAlt">Alternate Trustee</label>
+              <input type="text" id="trusteeAlt" placeholder="Backup trustee">
+            </div>
+          </div>
+
+          <div class="section-label">Guardians (If Minor Children)</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="guardianName">Preferred Guardian</label>
+              <input type="text" id="guardianName" placeholder="Name of guardian">
+            </div>
+            <div class="field">
+              <label for="guardianAlt">Alternate Guardian</label>
+              <input type="text" id="guardianAlt" placeholder="Backup guardian">
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">Witnesses (for signature blocks)</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="witness1">Witness #1 (printed name)</label>
+                <input type="text" id="witness1">
+              </div>
+              <div class="field">
+                <label for="witness2">Witness #2 (printed name)</label>
+                <input type="text" id="witness2">
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="ghost" type="button" id="back3">← Back</button>
+            <button class="primary" type="button" id="next3">Next: Review &amp; Generate →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="wizard-step" data-step="4">
+          <p class="card-subtitle">
+            Review your choices, generate the document, and then print or save as PDF for signing with witnesses and a notary.
+          </p>
+
+          <div class="section-label">Summary</div>
+          <ul style="margin:8px 0 10px;padding-left:18px;font-size:0.86rem;color:#374151;">
+            <li>Document Types: <span id="summaryDocs"></span></li>
+            <li>Primary Executor: <span id="summaryExecutor"></span></li>
+            <li>Primary Trustee: <span id="summaryTrustee"></span></li>
+            <li>Governing Law: <span id="summaryLaw"></span></li>
+          </ul>
+
+          <div class="btn-row">
+            <button class="ghost" type="button" id="back4">← Back</button>
+            <button class="primary" type="button" id="generateBtn">Generate Document</button>
+            <button class="secondary" type="button" id="printBtn" disabled>Print / Save as PDF</button>
+            <a class="btn-link" href="https://www.google.com/search?q=online+notary" target="_blank" rel="noopener noreferrer">
+              Find an Online Notary
+            </a>
+          </div>
+
+          <p style="margin-top:8px;font-size:0.78rem;color:#6b7280;">
+            Tip: After generating the document, print it and sign it according to the rules in your state or country (typically in front of witnesses and a notary). Always confirm with local counsel.
+          </p>
+        </div>
+      </section>
+
+      <!-- RIGHT: OUTPUT -->
+      <section class="card">
+        <div class="output-header">
+          <div>
+            <h2>Document Preview</h2>
+            <div class="output-meta">
+              Draft for review only · Not a substitute for legal advice.
+            </div>
+          </div>
+          <div class="chips-inline">
+            <span class="chip">Will &amp; Trust Draft</span>
+            <span class="chip">Print-ready</span>
+          </div>
+        </div>
+        <div id="output" class="output-document">
+          <div class="output-placeholder">
+            Move through the steps on the left and click <strong>“Generate Document”</strong> to see your Will and/or Trust draft here, including signature and notary blocks.
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Utility: step navigation
+    const steps = document.querySelectorAll('.step');
+    const wizardSteps = document.querySelectorAll('.wizard-step');
+    let currentStep = 1;
+
+    function updateStepUI() {
+      wizardSteps.forEach(step => {
+        step.classList.toggle('active', Number(step.dataset.step) === currentStep);
+      });
+      steps.forEach((s, idx) => {
+        const stepNum = idx + 1;
+        s.classList.toggle('active', stepNum === currentStep);
+        s.classList.toggle('done', stepNum < currentStep);
+      });
+      updateSummary();
+    }
+
+    function goToStep(n) {
+      currentStep = Math.min(Math.max(n, 1), wizardSteps.length);
+      updateStepUI();
+    }
+
+    // Toggle chips active state
+    document.querySelectorAll('.toggle-chip input').forEach(input => {
+      input.addEventListener('change', () => {
+        input.parentElement.classList.toggle('active', input.checked);
+      });
+    });
+
+    // Navigation buttons
+    document.getElementById('next1').addEventListener('click', () => goToStep(2));
+    document.getElementById('next2').addEventListener('click', () => goToStep(3));
+    document.getElementById('next3').addEventListener('click', () => goToStep(4));
+    document.getElementById('back2').addEventListener('click', () => goToStep(1));
+    document.getElementById('back3').addEventListener('click', () => goToStep(2));
+    document.getElementById('back4').addEventListener('click', () => goToStep(3));
+
+    // Summary in step 4
+    function updateSummary() {
+      const includeWill = document.getElementById('includeWill').checked;
+      const includeTrust = document.getElementById('includeTrust').checked;
+      const docs = [];
+      if (includeWill) docs.push("Will");
+      if (includeTrust) docs.push("Revocable Trust");
+      document.getElementById('summaryDocs').textContent = docs.length ? docs.join(" + ") : "None selected";
+
+      document.getElementById('summaryExecutor').textContent =
+        document.getElementById('executorName').value.trim() || "Not set";
+
+      document.getElementById('summaryTrustee').textContent =
+        document.getElementById('trusteeName').value.trim() || "Not set";
+
+      document.getElementById('summaryLaw').textContent =
+        document.getElementById('stateLaw').value.trim() || "Not set";
+    }
+
+    // Formatting helpers
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const dt = new Date(dateStr);
+      if (isNaN(dt)) return dateStr;
+      return dt.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    function buildWill(data) {
+      return [
+`LAST WILL AND TESTAMENT`,
+`OF`,
+`${data.fullName || "________________________"}`,
+``,
+`DISCLAIMER`,
+`THIS DOCUMENT IS A DRAFT FOR REVIEW ONLY AND DOES NOT CONSTITUTE LEGAL ADVICE.`,
+`YOU SHOULD CONSULT A QUALIFIED ATTORNEY OR NOTARY IN YOUR JURISDICTION.`,
+``,
+`I. DECLARATION`,
+`I, ${data.fullName || "________________________"}, born on ${formatDate(data.dob) || "___________"}, currently residing in ${data.address || "________________________"}, being of sound mind, hereby declare this to be my Last Will and Testament and revoke all prior Wills and codicils.`,
+``,
+`II. FAMILY INFORMATION`,
+`Marital status: ${data.maritalStatus || "________________"}.`,
+data.spouseName ? `Spouse / Partner: ${data.spouseName}.` : ``,
+data.heirsSummary ? `Children / primary heirs: ${data.heirsSummary}` : `Children / primary heirs: ______________________`,
+``,
+`III. APPOINTMENT OF EXECUTOR`,
+`I appoint ${data.executorName || "________________________"} as the Primary Executor of this Will.`,
+data.executorAlt ? `If ${data.executorName || "my Primary Executor"} is unable or unwilling to serve, I appoint ${data.executorAlt} as Alternate Executor.` : ``,
+``,
+`IV. SPECIFIC GIFTS`,
+data.specificGifts
+  ? `I make the following specific gifts:\n${data.specificGifts}`
+  : `I may choose to make specific gifts by separate writing. At this time, no specific gifts are listed in this Will.`,
+``,
+`V. RESIDUARY ESTATE`,
+data.residuaryClause
+  ? `All the rest, residue, and remainder of my estate, of whatever kind and wherever situated, I give, devise, and bequeath as follows:\n${data.residuaryClause}`
+  : `I give all the rest, residue, and remainder of my estate, of whatever kind and wherever situated, to my heirs in such shares as determined by the laws of intestate succession in my jurisdiction.`,
+``,
+`VI. GUARDIANSHIP OF MINOR CHILDREN`,
+data.guardianName
+  ? `If at my death I am the parent or legal guardian of any minor child, I nominate ${data.guardianName} as Guardian of the person and estate of such minor child or children.`
+  : `If applicable, I intend to nominate a Guardian for any minor children in a separate instrument or with advice of counsel.`,
+data.guardianAlt
+  ? `If the above-named Guardian is unable or unwilling to serve, I nominate ${data.guardianAlt} as Alternate Guardian.`
+  : ``,
+``,
+`VII. ADDITIONAL INSTRUCTIONS`,
+data.specialInstructions || `I may provide additional instructions or wishes in a separate written statement.`,
+``,
+`VIII. GOVERNING LAW`,
+`I intend that this Will be interpreted according to the laws of ${data.stateLaw || "________________________"}.`,
+``,
+`IN WITNESS WHEREOF, I have signed this instrument on this ______ day of __________________, ______, at ${data.signCity || "________________________"}.`,
+``,
+`_______________________________`,
+`${data.fullName || "Testator"}`,
+`(Signature of Testator)`,
+``,
+`ATTESTATION OF WITNESSES`,
+`We, the undersigned Witnesses, declare that the Testator, known to us or satisfactorily identified, signed this instrument as their Last Will and Testament, or acknowledged their signature on this instrument, in our presence, and that the Testator appeared to be of sound mind and not acting under duress, fraud, or undue influence.`,
+``,
+`Witness #1: ________________________________    Date: _______________`,
+`${data.witness1 || ""}`,
+`Witness #2: ________________________________    Date: _______________`,
+`${data.witness2 || ""}`,
+``,
+`NOTARY ACKNOWLEDGMENT`,
+`State / Country: ${data.stateLaw || "________________________"}`,
+`County: ________________________`,
+``,
+`On this ______ day of __________________, ______, before me, the undersigned notary public, personally appeared ${data.fullName || "________________________"}, known to me or satisfactorily proven to be the person whose name is subscribed to this instrument, and acknowledged that they executed the same for the purposes therein contained.`,
+``,
+`IN WITNESS WHEREOF, I hereunto set my hand and official seal.`,
+``,
+`__________________________________`,
+`Notary Public`,
+`My commission expires: ____________`
+      ].filter(Boolean).join("\n");
+    }
+
+    function buildTrust(data) {
+      return [
+`REVOCABLE LIVING TRUST`,
+`OF`,
+`${data.fullName || "________________________"}`,
+``,
+`DISCLAIMER`,
+`THIS DOCUMENT IS A DRAFT FOR REVIEW ONLY AND DOES NOT CONSTITUTE LEGAL ADVICE.`,
+`YOU SHOULD CONSULT A QUALIFIED ATTORNEY OR NOTARY IN YOUR JURISDICTION.`,
+``,
+`I. TRUST DECLARATION`,
+`I, ${data.fullName || "________________________"}, as Grantor and initial Trustee, create this Revocable Living Trust (the "Trust") and transfer to it such property as I may designate in my records or by separate assignment.`,
+``,
+`II. TRUST NAME`,
+`This Trust shall be known as the "${data.fullName || "________________________"} Revocable Living Trust".`,
+``,
+`III. TRUSTEE APPOINTMENT`,
+`I shall serve as the initial Trustee during my lifetime.`,
+data.trusteeName
+  ? `Upon my incapacity or death, I appoint ${data.trusteeName} as Successor Trustee.`
+  : `A Successor Trustee will be appointed by separate instrument or court if needed.`,
+data.trusteeAlt
+  ? `If ${data.trusteeName || "the named Successor Trustee"} is unable or unwilling to serve, I appoint ${data.trusteeAlt} as Alternate Successor Trustee.`
+  : ``,
+``,
+`IV. BENEFICIARIES`,
+data.heirsSummary
+  ? `My primary beneficiaries are: ${data.heirsSummary}`
+  : `My beneficiaries shall be those persons identified in my separate beneficiary designations or as determined by applicable law.`,
+``,
+`V. DISTRIBUTION OF TRUST ESTATE`,
+data.residuaryClause
+  ? `Upon my death, the Trust Estate shall be distributed as follows:\n${data.residuaryClause}`
+  : `Upon my death, the Trust Estate shall be distributed to my heirs in such shares and proportions as determined by applicable law or as I may designate in a later instrument.`,
+``,
+`VI. SPECIFIC GIFTS`,
+data.specificGifts
+  ? `I may direct the Trustee to distribute the following specific gifts from the Trust Estate:\n${data.specificGifts}`
+  : `Any specific gifts shall be directed by separate written instructions to the Trustee.`,
+``,
+`VII. REVOCATION AND AMENDMENT`,
+`During my lifetime and while I have capacity, I reserve the right to revoke or amend this Trust in whole or in part by a signed written instrument delivered to the Trustee.`,
+``,
+`VIII. GOVERNING LAW`,
+`This Trust shall be governed by the laws of ${data.stateLaw || "________________________"}.`,
+``,
+`IX. SIGNATURE`,
+`IN WITNESS WHEREOF, I have executed this Revocable Living Trust on this ______ day of __________________, ______, at ${data.signCity || "________________________"}.`,
+``,
+`__________________________________`,
+`${data.fullName || "Grantor / Trustee"}`,
+`(Signature of Grantor / Trustee)`,
+``,
+`WITNESSES (if required in your jurisdiction)`,
+`Witness #1: ________________________________    Date: _______________`,
+`${data.witness1 || ""}`,
+`Witness #2: ________________________________    Date: _______________`,
+`${data.witness2 || ""}`,
+``,
+`NOTARY ACKNOWLEDGMENT`,
+`State / Country: ${data.stateLaw || "________________________"}`,
+`County: ________________________`,
+``,
+`On this ______ day of __________________, ______, before me, the undersigned notary public, personally appeared ${data.fullName || "________________________"}, known to me or satisfactorily proven to be the person whose name is subscribed to this instrument, and acknowledged that they executed the same for the purposes therein contained.`,
+``,
+`IN WITNESS WHEREOF, I hereunto set my hand and official seal.`,
+``,
+`__________________________________`,
+`Notary Public`,
+`My commission expires: ____________`
+      ].filter(Boolean).join("\n");
+    }
+
+    const generateBtn = document.getElementById('generateBtn');
+    const printBtn = document.getElementById('printBtn');
+    const outputEl = document.getElementById('output');
+
+    generateBtn.addEventListener('click', () => {
+      const data = {
+        includeWill: document.getElementById('includeWill').checked,
+        includeTrust: document.getElementById('includeTrust').checked,
+        fullName: document.getElementById('fullName').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        dob: document.getElementById('dob').value,
+        maritalStatus: document.getElementById('maritalStatus').value,
+        spouseName: document.getElementById('spouseName').value.trim(),
+        heirsSummary: document.getElementById('heirsSummary').value.trim(),
+        executorName: document.getElementById('executorName').value.trim(),
+        executorAlt: document.getElementById('executorAlt').value.trim(),
+        trusteeName: document.getElementById('trusteeName').value.trim(),
+        trusteeAlt: document.getElementById('trusteeAlt').value.trim(),
+        specificGifts: document.getElementById('specificGifts').value.trim(),
+        residuaryClause: document.getElementById('residuaryClause').value.trim(),
+        guardianName: document.getElementById('guardianName').value.trim(),
+        guardianAlt: document.getElementById('guardianAlt').value.trim(),
+        specialInstructions: document.getElementById('specialInstructions').value.trim(),
+        stateLaw: document.getElementById('stateLaw').value.trim(),
+        signCity: document.getElementById('signCity').value.trim(),
+        witness1: document.getElementById('witness1').value.trim(),
+        witness2: document.getElementById('witness2').value.trim()
+      };
+
+      if (!data.includeWill && !data.includeTrust) {
+        alert("Please select at least one document type (Will and/or Trust).");
+        goToStep(1);
+        return;
+      }
+
+      if (!data.fullName) {
+        const cont = confirm("You didn't enter your name. Continue anyway with blanks?");
+        if (!cont) {
+          goToStep(1);
+          return;
+        }
+      }
+
+      let parts = [];
+
+      if (data.includeWill) {
+        parts.push(buildWill(data));
+      }
+      if (data.includeTrust) {
+        if (data.includeWill) {
+          parts.push("\n\n========================================\n\n");
+        }
+        parts.push(buildTrust(data));
+      }
+
+      const finalText = parts.join("");
+      outputEl.textContent = finalText;
+      printBtn.disabled = false;
+    });
+
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+    // Initialize
+    updateStepUI();
+  </script>
+</body>
+</html>
